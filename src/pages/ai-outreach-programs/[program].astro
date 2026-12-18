@@ -1,0 +1,121 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import { outreachHref, outreachPath, outreachPrograms } from "../../data/outreach";
+
+export const getStaticPaths = (() =>
+  outreachPrograms.map((program) => ({
+    params: { program: program.slug },
+    props: { program },
+  }))) satisfies GetStaticPaths;
+
+const { program } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<Layout
+  title={`${program.title} | AI Outreach Programs`}
+  description={program.description.replace(/\s+/g, " ").slice(0, 160)}
+  currentPath={outreachPath}
+>
+  <div class="page-stack">
+    <a class="button-ghost outreach-back" href={outreachHref}>
+      <span aria-hidden="true">&larr;</span> All outreach programs
+    </a>
+
+    <article class="content-card program-details">
+      <h1>{program.title}</h1>
+      <div class="program-description">
+        {program.description.split(/\r?\n[ \t]*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <Image
+        class="program-cover"
+        src={program.cover}
+        alt={`AI outreach program in ${program.location}`}
+        width={Math.min(1440, program.cover.width)}
+        widths={[480, 800, 1080, 1440]}
+        sizes="(max-width: 1160px) calc(100vw - 4rem), 1100px"
+      />
+    </article>
+
+    {
+      program.photos.length > 0 && (
+        <section class="content-card program-photos" aria-labelledby="program-photos-heading">
+          <h2 id="program-photos-heading">Program photos</h2>
+          <ul class="photo-grid" role="list">
+            {program.photos.map((photo, index) => (
+              <li>
+                <Image
+                  src={photo}
+                  alt={`Photo ${index + 1} from the AI outreach program in ${program.location}`}
+                  width={Math.min(1000, photo.width)}
+                  widths={[480, 800, 1000]}
+                  sizes="(max-width: 600px) calc(100vw - 4rem), (max-width: 1160px) 45vw, 540px"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Layout>
+
+<style>
+  .outreach-back {
+    justify-self: start;
+    background: var(--bg-elevated);
+  }
+
+  .outreach-back:hover {
+    border-color: var(--accent);
+  }
+
+  .program-details, .program-photos {
+    display: grid;
+    gap: 1.2rem;
+    padding: clamp(1rem, 3.5vw, 2.25rem);
+  }
+
+  .program-details h1 {
+    max-width: 26ch;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .program-description {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 72ch;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .program-cover, .photo-grid img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .program-cover {
+    max-height: 38rem;
+    object-fit: contain;
+    background: var(--bg-strong);
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 600px) {
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+</style>

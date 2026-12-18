@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import { outreachHref, outreachPath, outreachPrograms } from "../../data/outreach";
+---
+
+<Layout
+  title="AI Outreach Programs | Athulya Ratnayake"
+  description="Explore AI outreach programs, with event descriptions and photo galleries."
+  currentPath={outreachPath}
+>
+  <div class="page-stack">
+    <header class="hero-card outreach-heading">
+      <h1>AI Outreach Programs</h1>
+    </header>
+
+    {
+      outreachPrograms.length ? (
+        <ul class="outreach-grid" aria-label="Outreach programs">
+          {outreachPrograms.map((program) => (
+            <li>
+              <a class="program-tile" href={`${outreachHref}${encodeURIComponent(program.slug)}/`}>
+                <div class="tile-cover">
+                  <Image
+                    src={program.cover}
+                    alt=""
+                    width={Math.min(800, program.cover.width)}
+                    widths={[400, 800]}
+                    sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 920px) 45vw, 380px"
+                  />
+                </div>
+                <div class="tile-caption">
+                  <h2>{program.title}</h2>
+                  <span class="tile-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="content-card">No outreach programs have been added yet.</p>
+      )
+    }
+  </div>
+</Layout>
+
+<style>
+  .outreach-heading {
+    display: block;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+  }
+
+  .outreach-heading h1 {
+    max-width: none;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    text-wrap: balance;
+  }
+
+  .outreach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2vw, 1.4rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .program-tile {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--bg-strong);
+    box-shadow: var(--shadow);
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .program-tile:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+  }
+
+  .program-tile:hover, .program-tile:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .tile-cover {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--accent-soft);
+  }
+
+  .tile-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 220ms ease;
+  }
+
+  .program-tile:hover .tile-cover img {
+    transform: scale(1.04);
+  }
+
+  .tile-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+  }
+
+  .tile-caption h2 {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+  }
+
+  .tile-arrow {
+    display: grid;
+    flex: 0 0 2rem;
+    place-items: center;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  @media (max-width: 920px) {
+    .outreach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 600px) {
+    .outreach-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .program-tile, .tile-cover img { transition: none; }
+    .program-tile:hover, .program-tile:focus-visible, .program-tile:hover .tile-cover img {
+      transform: none;
+    }
+  }
+</style>

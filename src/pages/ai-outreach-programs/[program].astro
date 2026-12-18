@@ -15,7 +15,7 @@ const { program } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths
 
 <Layout
   title={`${program.title} | AI Outreach Programs`}
-  description={program.description.replace(/\s+/g, " ").slice(0, 160)}
+  description={program.description.replace(/\s+/g, " ").slice(0, 160) || `Photos from ${program.title}.`}
   currentPath={outreachPath}
 >
   <div class="page-stack">
@@ -25,9 +25,11 @@ const { program } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths
 
     <article class="content-card program-details">
       <h1>{program.title}</h1>
-      <div class="program-description">
-        {program.description.split(/\r?\n[ \t]*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+      {program.description && (
+        <div class="program-description">
+          {program.description.split(/\r?\n[ \t]*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      )}
       <Image
         class="program-cover"
         src={program.cover}

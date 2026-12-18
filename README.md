@@ -43,9 +43,9 @@ All commands are run from the root of the project, from a terminal:
 
 ## Add an AI Outreach Program
 
-Create one folder per program directly inside `src/content/outreach`. Name each
-folder `YYYY-MM-DD - Program Location`, with a space on each side of the second
-separator. For example:
+Create one folder per program directly inside `src/content/outreach`. Use a
+space on each side of the hyphen before the location. Use `YYYY-MM-DD - Program
+Location` for a full date or `YYYY - Program Location` when only the year is known.
 
 ```text
 src/content/outreach/
@@ -56,15 +56,22 @@ src/content/outreach/
     photo-02.jpg
 ```
 
-This example creates the tile **Kandy: 23 August 2025**. Use the exact filenames
-`cover.png` and `description.txt`. Save the description as UTF-8 plain text, with
-a blank line between paragraphs. Any additional AVIF, GIF, JPEG, PNG, or WebP
-images in the folder appear in the program's photo gallery. Use filenames such
-as `photo-01.jpg` and `photo-02.jpg` to control their order.
+This example creates the tile **Kandy: 23 August 2025**. A folder named
+`2025 - Kandy` creates **Kandy: 2025**.
 
-Astro discovers completed program folders automatically and lists the latest
-events first. To publish a new program, commit and push its folder to `main` so
-the GitHub Pages workflow rebuilds the site.
+- Include at least one AVIF, GIF, JPEG, PNG, or WebP image. Name the intended
+  tile image `cover.png` or use the matching extension, such as `cover.jpeg`.
+  The build also recognizes `cover.png.jpeg`. If there's no named cover, it
+  uses the first image by filename.
+- Add `description.txt` for the description on the program page. Save it as
+  UTF-8 plain text with a blank line between paragraphs. The program can appear
+  while its description is pending.
+- Use filenames such as `photo-01.jpg` and `photo-02.jpg` to order the additional
+  photos in the gallery.
+
+Astro discovers the program folders during the build and lists the latest events
+first. To publish a new program, commit and push its folder to `main` so the
+GitHub Pages workflow rebuilds the site.
 
 ## 👀 Want to learn more?
 
